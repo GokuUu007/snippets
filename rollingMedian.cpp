@@ -1,16 +1,16 @@
-class rollingMedian {
+class RollingMedian {
+private:
     int k;
     multiset<int> l, r;
 public:
-
-    rollingMedian (int N) {
-        k = N;
+    RollingMedian (int n) {
+        k = n;
     }
-
     void add (int x) {
         if ((int)l.size() < (k + 1)/ 2) {
             l.insert(x);
-        } else {
+        } 
+        else {
             if (x < *l.rbegin()) {
                 r.insert(*l.rbegin());
                 l.erase(l.find(*l.rbegin()));
@@ -20,7 +20,6 @@ public:
             }
         }
     }
-
     void remove (int x) {
         if (l.find(x) != l.end()) {
             l.erase(l.find(x));
@@ -28,13 +27,12 @@ public:
                 l.insert(*r.begin());
                 r.erase(r.begin());
             }
-        } else {
+        } 
+        else {
             r.erase(r.find(x));
         }
     }
-    
     int getMedian () {
         return *l.rbegin();
     }
-    
 };
