@@ -17,6 +17,7 @@ int n;
       else {
         pointUpdate(v * 2 + 1, m + 1, r, pos, val);
       }
+      t[v] = t[v * 2] + t[v * 2 + 1]
     }
   }
   void pointUpdate(int pos, int val) {
